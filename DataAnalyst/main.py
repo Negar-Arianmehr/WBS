@@ -1,0 +1,4 @@
+#%%
+print("Ali")
+# %%
+print("Negar")
