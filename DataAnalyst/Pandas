@@ -1,0 +1,301 @@
+# Panda
+## always is row and first and then colums
+## methods alwas come from prantesis to maniuplaied data
+# most time we have dataframe and we have to import it
+
+import pandas as pd
+## 
+df = pd.DataFrame() # we can have dataframe empty to put data in it
+print(df)
+
+df = pd.DataFrame(colums = ["Name","Age"])# arguments, [] is a list
+print(df)
+
+data = [['Alice', 25], ['Bob', 32], ['charalie', 28]]# list of list
+df = pd.DataFrame(data, colums=['Name', 'Age']) # data is rows, first we call rows
+# each row has index and it starts with 0
+# NaN > null value is empty not 0, o is number also
+
+# we cam make dataform also in dictionary
+data_dict = {'Name':['Alice', 'Negar', 'Ali'], 'Age':[25,26,35]}
+
+# for reading csv file
+url = 'https://drive.google.com/file/d/18zYGrzRhn_mz1HJLXxSO_MwR0_nWBS3K/view?usp=sharing'
+path = 'https://drive.google.com/uc?export=download&id='+url.split('/')[-2]
+df2 = pd.read_csv(path)
+
+# exploration
+# 1. method info() give us informations
+df.info()
+
+#shape > shape[0] > number of rows, shape[1]: number of columns
+df.shape # we dont need pranteses
+
+# size number of cells rows * columns
+df.size 
+
+#describe
+df.describe() # is method, and parentheses
+
+#head() without argument 5 rows will be showed
+#tail() 5 last one
+# but we can write argument
+df.head()
+
+# columns > we can rename all columnsbut wdo not it with it
+# it chabge columns and we have to rename all
+# it change the orginal one, permanent change
+df.columns
+
+# rename >>> it doesnt change our orginal columns
+df.rename(columns ={'A':'a','B':'c'})
+
+#df.index (it is atribute> it doent need ())
+
+#isnull > method : go to every value and find missing values
+# true is 1, false 0
+df.isnull()
+#how many null value we have 
+df.isnull().sum()
+
+# select a columns # serice is a just one column
+df['name of my column']
+
+# we can make a one column, here we make series> 1 column
+s = df["Ali"]
+
+# show us number of row
+s.index
+
+#attribute just for series
+df["Ali"].name
+
+# Try some of the other DataFrame methods and attributes like:
+# \
+
+# .dtypes: Attribute to display data types of each column.
+# .sample(): Method to obtain a random sample of n rows, default 1.
+# .nunique(): Method to count the number of unique values in each column.
+# .value_counts(): Method to display the frequency of unique values. Best used on >>and desc a single column.
+# .max(): Method to get the maximum value of each column.
+# .min(): Method to get the minimum value of each column.
+# .mean(): Method to calculate the mean of each numeric column.
+# df.mean(numeric_only=True) nean of all numeric column
+#Calculate the mean of a specific group >> You can combine .groupby() and .mean():
+# .median(): Method to calculate the median of each numeric column.
+# .std(): Method to calculate the standard deviation of each numeric column.
+# .isnull(): Method to check for missing values in the DataFrame.
+# .notnull(): Method to check for non-missing values in the DataFrame. The boolean inverse of .isnull().
+
+# index we can introduse it to item as key
+# make a column a index
+df.set_indext('')
+df_test.set_indext('')
+
+#inplace = true, dont use it , you can find some resean for it
+#df_test.set_indext(' ,inplace = true)
+
+# you can see documention of every method
+df.reset_index()
+df.reset_index(drop = true)
+
+# .loccattribute >> label_ based indexing
+df.loc[3] # give us a row 3, as a serice
+df.loc[[3]] # data farmme format, first [] is for index. second is for list
+df.loc[index]
+
+# slice >> always show row of index 
+# my_list[index_start(inclisive) : index_end(for pandas-inclusive)]
+df.loc[:] # all rows
+df.loc['A':'C']
+
+# selecting secon is column = df['name of column']
+df.loc[:,'name of column']
+# we can get moltiply columns
+df.loc[:, ['nameof colimn','nameof colimn']]
+
+# from this column to this
+df.loc[:, ['nameof colimn':'nameof colimn']]
+
+#all rows and column
+df.loc[:,:]
+show df
+
+#.iloc > position- based indexing for row and column
+# column have also index
+df.iloc[rows_pos, column_pos]
+df.iloc[:2, :1]# end is exclusive
+#unique, nunique
+
+# boolean indexing > conditional filtering
+# single condition
+df['age'] > 29 # we want all row that age in them is bigger than 29 from df dataframe
+
+# True == 1 >true False == 0 >> true
+
+df.loc[df['age'] > 29, :]
+
+df.loc[df['Age'] > 29, ['NAme','Age']]
+
+age_mask = df['Age'] > 29
+
+# we can have combine conditon  
+# | for or    & for and    ~ for Not
+df.loc[~(df['Age'] > 29), :]
+
+df.loc[(df['Age'] > 29) & (df['Department'] == 'IT'), ['Name', 'Age']]
+
+# pandas filteering method
+# .isin
+df['Name'].isin(['Alice', 'David']) # it is case sensitive
+
+#between
+df['Age'].between(25,35) #both of number is also inclusive, you can controle it, you can see documention
+df['Age'].between(25,35, inclisive='neither') #inclusive = 'left'  or 'right'
+df.loc[df['Name'].between('Bella','Daniel'), :]# IT GOS WITH ALPHABET
+
+#nlargest(number of value(row), name of column), sort according to column and Desc
+# you can have two columns
+df.nlargest()# ASEC
+#nsmallest
+df.nsmallest
+
+# traceback
+# TypeError: object types
+# mix of operands >> int and str
+# syntax errors:Syntax errors are detected by the interpreter  before the code is executed 
+# / Exceptions
+# 1. IndexERror: This exception is raised when a list, tuple, or string is indexed with a number that is too large or too small.
+# 2. ValueError : a built-in operation or function receives an argument that has the right type but an inappropriate value.
+# 3.TypeError: a built-in operation or function is applied to an object of an inappropriate type.
+#NameError:when you try to use an undeclared variable.NameError also pops up when trying to use a function from a module that has not been imported
+# 4.AttributeError :Objects have attributes, which can be accessed. For example, a DataFrame object has attributes such as shape, size, index, ndim… The columns of a DataFrame are also its attributes. All attributes can be accessed with the syntax df_name.attribute_name.If you misspell an attribute name or try to access a column that does not exist, an AttributeError will be raised:
+
+# / Logical errors: you dont get a error but the result is different of what you want to have
+
+# solving error with it
+try:
+    numerator = 10
+    denominator = 0
+    result = numerator / denominator
+    print("Result:", result)
+except ZeroDivisionError:
+    print("Oops! Can't divide by zero.")
+
+try:
+    user_input = int(input("Enter a number: "))
+    print("You entered:", user_input)
+except ValueError:
+    print("That doesn't look like a number!")
+
+#Handling Multiple Exceptions
+try:
+    value = int(input("Enter a number: "))
+    result = 10 / value
+except ValueError:
+    print("Please enter a valid number.")
+except ZeroDivisionError:
+    print("Division by zero is not allowed.")
+else:
+    print("Result is:", result)  
+
+#The finally Block  
+try:
+    file = open("important_data.txt", "r")
+    data = file.read()
+except FileNotFoundError:
+    print("Couldn't find the file.")
+else:
+    print("File contents:", data)
+finally:
+    print("Closing the file.")
+    file.close()
+
+#Keep try Blocks Short: Only include code that might throw an exception in your try block.
+# Avoid Bare except Clauses: Catching all exceptions can make debugging harder. Be specific!
+
+#Assert
+#Assertions are for Developers: They’re a tool for you to catch mistakes, not for handling user errors.
+# Don’t Overuse Them: Use assertions to check conditions that should never happen if your code is correct.
+# Remember They Can Be Disabled: Running Python with the -O flag (python -O script.py) turns off assertions. So don’t put essential code inside assert statements.
+
+#Updating and cleaning data
+
+#1.missing 
+# NaN , not number/ None/NaT
+#1. dealing with missing values
+.dropna() # axis =0 rows/ axis = 1 columns >>method to remove rowa with missing values
+df.drop(axis = 0) # rows
+df.drop(axis = 1) # columns
+#Code	         Meaning
+df.isna()	   #  Find missing values (True/False)
+df.isnull()	#Same as isna()
+df.notna()	#Find values that are not missing
+df.isna().sum()#	Count missing values in each column
+df.dropna()	#Remove rows with missing values
+df.fillna()  # Replace missing values
+df['name of columns'].fillna(name of variable)
+df.fillna(method='ffill') # forward fill , it takes the number that is in perivous row/  method= bfill >>backfill,get value from next row
+
+#2.Handling Duplicates:
+# duplicates()  # duplicated()
+.drop_duplicates #( method enables to identify and remove duplicate rowa )
+# Method	               Meaning
+.duplicated()	       #  Identifies duplicate rows (True/False)
+.duplicated().sum()	#Counts duplicate rows
+.drop_duplicates()	#Removes duplicate rows
+.drop_duplicates(subset='City')#	Checks duplicates only in a specific column
+.drop_duplicates(keep='first')	#Keeps the first occurrence
+.drop_duplicates(keep='last')	#Keeps the last occurrence
+.drop_duplicates(keep=False)	#Removes all occurrences of duplicated values
+df.duplicated().any() # are there any duplicated in my database?
+df[df.duplicated()] # show me duplicated
+df[df.duplicated(keep=False)] # show us both same row or duplicated
+df.duplicated(subset =['ID']).sum()
+
+#3. Data Type Conversions:
+# Method	        Meaning
+.astype()      	    #Convert a column to another data type
+pd.to_numeric()	#Convert values into numeric types
+pd.to_datetime()	#Convert values into date/time format
+.infer_objects()	#Try to infer better data types for object columns
+.convert_dtypes()	#Convert columns to suitable Pandas data types
+pd.to_numeric(df['Age'], errors='coerce')
+- errors='raise' #→ Gives an error if conversion fails (default).
+- errors='coerce' #→ Converts invalid values to NaN.
+- errors='ignore' #→ Keeps the original values if conversion fails
+
+#4. Combining Data:
+# Method	       Meaning	                  Example
+pd.concat()	#Combines DataFrames vertically or horizontally	pd.concat([df1, df2])
+pd.concat([nameOfdata1, nameOfData2['You can add name of column']],axis=) # axis= 0 rows, axis = 1  columns
+pd.concat([], axis = 0, ignore_index = True) # we dont want to take index from second row
+pd.merge()	#Combines DataFrames using a common column	pd.merge(df1, df2, on='City_ID')
+.join()	    #Combines DataFrames mainly using their indexes	df1.join(df2)
+
+# 5 Sorting Columns: 
+df.sort_values('name of column for sort', ascending= False)
+df.sort_values(by=[,],ascending =False) # sort by several columns , but it sort by first, if we have 
+#Method	              Meaning	Example
+.sort_values()	#Sort rows based on column values	df.sort_values('Population')
+.sort_index()	#Sort rows based on index labels	df.sort_index()
+
+#.copy make copy
+df_copy = df.drop_duplicates().copy() # without copy() we get error, and we need add copy in it
+df[' nameCol']
+
+df.drop('ID', axis=1)
+df.drop(4, axis = 0) # it index for row
+df['New column'] = 'Some Value'
+# we can combin two value in one column
+df.loc[:, 'another column'] = df['Gender'] + ' ' + df['Department']
+# make change in table
+df.loc[df[""] == '', ['Age']] = 27 # permanent in orginal dataframe
+# when we use .loc , it make change in our orginal data
+
+#.where()
+# it works loc but reverse condition, but in opposite way, it make NaN change also loc 
+
+#.replace
+df.replace(name of new dict)
+df.replace(replace_dict, regex=True) # regex true make the change when ever it exists
